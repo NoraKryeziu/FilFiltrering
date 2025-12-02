@@ -1,0 +1,132 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        Title="Adato Filtrering"
+        Height="450" Width="700"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F7ECFF">
+
+    <Grid Margin="40">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Titel -->
+            <RowDefinition Height="Auto"/> <!-- File label -->
+            <RowDefinition Height="Auto"/> <!-- File input -->
+            <RowDefinition Height="Auto"/> <!-- Output label -->
+            <RowDefinition Height="Auto"/> <!-- Output path -->
+            <RowDefinition Height="Auto"/> <!-- Process btn -->
+            <RowDefinition Height="*"/>    <!-- Status -->
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="160"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+
+        <!-- TITEL -->
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2"
+                   Text="Adato Filtrering"
+                   FontSize="32" FontWeight="Bold"
+                   Foreground="#4A2E8A"
+                   Margin="0,0,0,30"
+                   HorizontalAlignment="Center" />
+
+
+        <!-- INDATA LABEL -->
+        <TextBlock Grid.Row="1" Grid.Column="0"
+                   Text="Indatafil:"
+                   FontSize="18"
+                   FontWeight="SemiBold"
+                   Foreground="#4A2E8A"
+                   VerticalAlignment="Center"
+                   Margin="0,0,10,8" />
+
+
+        <!-- INDATA FILVÄLJARE -->
+        <Grid Grid.Row="1" Grid.Column="1" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="140"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- VISAR BARA FILNAMN -->
+            <TextBox Name="TextInput"
+                     Height="38"
+                     Margin="0,0,10,0"
+                     VerticalContentAlignment="Center"
+                     Background="White"
+                     Foreground="#333"
+                     Padding="8"
+                     BorderBrush="#D0A7FF"
+                     BorderThickness="2"
+                     IsReadOnly="True"/>
+
+            <Button Name="ButtonBrowse"
+                    Grid.Column="1"
+                    Content="Välj fil"
+                    Height="38"
+                    Background="#A679FF"
+                    Foreground="White"
+                    FontSize="16"
+                    BorderThickness="0"
+                    Cursor="Hand"/>
+        </Grid>
+
+
+        <!-- UTDATA LABEL -->
+        <TextBlock Grid.Row="2" Grid.Column="0"
+                   Text="Utdatafil:"
+                   FontSize="18"
+                   FontWeight="SemiBold"
+                   Foreground="#4A2E8A"
+                   VerticalAlignment="Center"
+                   Margin="0,0,10,8" />
+
+
+        <!-- UTDATAFIL PATH -->
+        <TextBox Grid.Row="2" Grid.Column="1"
+                 Name="TextOutput"
+                 Height="38"
+                 VerticalContentAlignment="Center"
+                 Background="White"
+                 Foreground="#333"
+                 Padding="8"
+                 BorderBrush="#D0A7FF"
+                 BorderThickness="2"
+                 Margin="0,0,0,8"
+                 Text=""/>
+
+
+        <!-- PROCESS-KNAPP -->
+        <Button Grid.Row="3" Grid.ColumnSpan="2"
+                Name="ButtonProcess"
+                Content="Skicka"
+                Height="50"
+                Width="100"
+                Background="#A679FF"
+                Foreground="White"
+                FontWeight="Bold"
+                FontSize="18"
+                BorderThickness="0"
+                Margin="0,20,0,10"
+                HorizontalAlignment="Center"
+                Cursor="Hand"/>
+
+
+
+        <!-- STATUSRUTA -->
+        <TextBox Grid.Row="4" Grid.ColumnSpan="2"
+                 Name="StatusBox"
+                 Height="50"
+                 Text="Välj en fil och klicka 'Skicka'"
+                 IsReadOnly="True"
+                 TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"
+                 Margin="0,0,1,0"
+                 Background="White"
+                 Foreground="#4A2E8A"
+                 BorderBrush="#D0A7FF"
+                 BorderThickness="2"
+                 Padding="2"/>
+    </Grid>
+</Window>
