@@ -1,64 +1,71 @@
 param(
     [string]$InputFile,
-    [string]$OutputFile
+    [string]$OutputFile,
+    [switch]$Y
 )
+
 
 try {
     if (!(Test-Path $InputFile)) {
         throw "Indatafilen finns inte: $InputFile"
     }
 
-    $lines = Get-Content $InputFile -Encoding ANSI
-    if ($lines.Count -eq 0) { throw "Indatafilen är tom!" }
+    $reader = [System.IO.StreamReader]::new($InputFile, [Text.Encoding]::GetEncoding(1252))
+    $writer = [System.IO.StreamWriter]::new($OutputFile, $false, [Text.Encoding]::GetEncoding(1252))
 
-    $header = $lines[0]
-    $outputLines = @()
-    $outputLines += $header
+    $header = $reader.ReadLine()
+    if (-not $header) { throw "Indatafilen är tom!" }
 
-    for ($i = 1; $i -lt $lines.Count; $i++) {
-        $line = $lines[$i]
+    $writer.WriteLine($header)
+
+    $line = $reader.ReadLine()
+    while ($line) {
+
         $first, $rest = $line -split "#", 2
         $fields = if ($rest) { @($first) + ($rest -split "(?=#)") } else { @($first) }
 
         $recordType = $fields[0].Trim().ToLower()
 
         switch ($recordType) {
-            "organisation"    { $exclude = @(5..12) }
-            "ansvarig"        { $exclude = @(2, 7, 8) }
-            "orgperson"       { $exclude = @(4..11) + (13..24) + (26..35) }
+            "organisation" { $exclude = @(5..12) }
+            "ansvarig" { $exclude = @(2, 7, 8) }
+            "orgperson" { $exclude = @(4..11) + (13..24) + (26..35) }
             "orgsjukfrånvaro" { $exclude = @(5, 6, 8) }
-            "elev"            { $exclude = @(4) }
-            default           { $exclude = @() }
+            default { $exclude = @() }
         }
 
-        # Skapa ny rad, exkluderade fält får tomt värde men hashtag behålls
         $newFields = @()
         for ($j = 0; $j -lt $fields.Count; $j++) {
             if ($j -eq 0) {
-                # Första fältet (utan #)
                 $newFields += $fields[$j]
             }
             else {
                 if ($exclude -contains $j) {
-                    # Exkluderat fält → tomt men hashtag behålls
                     $newFields += "#"
                 }
                 else {
-                    # Inkluderat fält → behåll fältet. Om det saknar ledande #, lägg till en.
                     $value = $fields[$j]
-                    if ($value -notmatch "^#") {
-                        $value = "#$value"
-                    }
+                    if ($value -notmatch "^#") { $value = "#$value" }
                     $newFields += $value
                 }
             }
         }
 
-        $outputLines += ($newFields -join "")
+        $writer.WriteLine(($newFields -join ""))
+
+        $line = $reader.ReadLine()
     }
 
-    $outputLines | Set-Content $OutputFile -Encoding ANSI
-    return "Filen är behandlad och sparad till $OutputFile"
+    $reader.Close()
+    $writer.Close()
+
+    if ($Y) {
+        Remove-Item $InputFile -Force
+        return "Filen är behandlad, sparad och originalfilen har raderats."
+    }
+    else {
+        return "Filen är behandlad och sparad till $OutputFile"
+    }
 }
 catch {
     return "Fel: $($_.Exception.Message)"

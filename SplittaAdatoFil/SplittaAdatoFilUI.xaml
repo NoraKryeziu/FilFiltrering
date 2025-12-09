@@ -42,7 +42,7 @@
                    Margin="0,0,10,8" />
 
 
-        <!-- INDATA FILVÃ„LJARE -->
+        <!-- INDATA FILVÄLJARE -->
         <Grid Grid.Row="1" Grid.Column="1" Margin="0,0,0,8">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
@@ -63,7 +63,7 @@
 
             <Button Name="ButtonBrowse"
                     Grid.Column="1"
-                    Content="VÃ¤lj fil"
+                    Content="Välj fil"
                     Height="38"
                     Background="#A679FF"
                     Foreground="White"
@@ -118,7 +118,7 @@
         <TextBox Grid.Row="4" Grid.ColumnSpan="2"
                  Name="StatusBox"
                  Height="50"
-                 Text="VÃ¤lj en fil och klicka 'Skicka'"
+                 Text="Välj en fil och klicka 'Skicka'"
                  IsReadOnly="True"
                  TextWrapping="Wrap"
                  VerticalScrollBarVisibility="Auto"
